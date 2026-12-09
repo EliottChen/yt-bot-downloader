@@ -2,7 +2,7 @@
 
 A local bot that downloads songs from YouTube based on a list. An LLM running on llama.cpp finds the right video (function calling), then yt-dlp downloads the audio as mp3.
 
-Only use it for music you have the rights to.
+Only use it for music you have the rights to and for personal use.
 
 ## Dependencies
 
