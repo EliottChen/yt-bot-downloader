@@ -3,17 +3,20 @@
 A local bot that downloads songs from YouTube based on a list. An LLM running on llama.cpp finds the right video (function calling), then yt-dlp downloads the audio as mp3.
 
 Only use it for music you have the rights to.
+
 ## Dependencies
 
-|Dependency|Purpose|Installation|
+| Dependency | Purpose | Link |
 |---|---|---|
-|Python 3.9+|Runs the script|–|
-|`openai`|Client for the llama-server API|`pip install openai`|
-|`yt-dlp`|Search and download|`pip install yt-dlp`|
-|ffmpeg|mp3 conversion|`brew install ffmpeg`|
-|deno|JS runtime required by yt-dlp for YouTube|`brew install deno`|
-|llama.cpp|Local model server|`brew install llama.cpp`|
-|An _instruct_ GGUF model with tool support|Picks the video and calls the functions|e.g. Qwen2.5 7B Instruct (Q4_K_M, ~4.5 GB)|
+| Python 3.9+ | Runs the script | https://www.python.org/downloads/ |
+| `openai` | Client for the llama-server API | https://pypi.org/project/openai/ |
+| `yt-dlp` | Search and download | https://github.com/yt-dlp/yt-dlp |
+| ffmpeg | mp3 conversion | https://ffmpeg.org/download.html |
+| deno | JS runtime required by yt-dlp for YouTube | https://deno.com/ |
+| llama.cpp | Local model server | https://github.com/ggml-org/llama.cpp |
+| An *instruct* GGUF model with tool support | Picks the video and calls the functions | https://huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF (Q4_K_M, ~4.5 GB) |
+
+Install these tools for your system. The Python packages (`openai`, `yt-dlp`) are installed with pip, see the venv section below.
 
 ## Usage
 
@@ -58,6 +61,6 @@ Shortcut without activating: `.venv/bin/python music_bot.py songs.txt`. To leave
 ## Troubleshooting
 
 - **`ModuleNotFoundError`**: the venv isn't activated, or the packages were installed elsewhere. Use `python3 -m pip install openai yt-dlp`.
-- **"No supported JavaScript runtime" warning**: install deno (`brew install deno`).
+- **"No supported JavaScript runtime" warning**: install deno (https://deno.com/).
 - **Wrong video downloaded**: check the `music/` folder. A small model can make mistakes; try a larger model or make the line more precise (artist + title).
 - **"no API key is set" warning** when starting the server: harmless as long as the server stays local (`127.0.0.1`).
