@@ -20,6 +20,14 @@ Install these tools for your system. The Python packages (`openai`, `yt-dlp`) ar
 
 ## Usage
 
+### Launch via bash/zhs
+```bash
+# Run chmode once if you got a permission denied log
+chmod +x run.sh 
+./run.sh songs.txt
+```
+
+### Launch manually
 **1. Start the server (terminal 1)**
 
 ```bash
