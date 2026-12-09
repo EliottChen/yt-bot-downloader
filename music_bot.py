@@ -44,6 +44,7 @@ def download_audio(url: str) -> dict:
         "format": "bestaudio/best",
         "outtmpl": f"{MUSIC_DIR}/%(artist,uploader)s - %(title)s.%(ext)s",
         "quiet": True,
+        "remote_components": ["ejs:github"],  # JS challenge solver, used with deno
         "postprocessors": [
             {"key": "FFmpegExtractAudio", "preferredcodec": "mp3", "preferredquality": "192"},
             {"key": "FFmpegMetadata"},
@@ -84,11 +85,14 @@ TOOLS = [
 ]
 
 SYSTEM = (
-    "You help the user download music. Search with the plain query 'artist title' "
-    "(do not add words like 'official audio'). Before downloading, check that the "
-    "result's title and channel really match the requested song and artist. "
-    "If nothing matches, do NOT download: say the song was not found. "
-    "Never repeat the same search query twice."
+    "You are an autonomous batch downloader. Nobody can answer you: NEVER ask the user "
+    "a question and never ask for confirmation. Search with the plain query 'artist title' "
+    "(no extra words like 'official audio'). Then call download_audio exactly once with "
+    "the first result whose title best matches the requested song. Prefer the original "
+    "version over remixes, slowed, sped up, covers, live or fanmade uploads, but only if "
+    "such an original is in the results; otherwise just take the closest match. Do not be "
+    "strict about the channel name. Only reply 'NOT FOUND' if the search returned no "
+    "results at all. Never repeat the same search query twice."
 )
 
 
@@ -99,6 +103,7 @@ def run(user_request: str) -> None:
         {"role": "user", "content": user_request},
     ]
     seen_queries: set[str] = set()  # code-side guard against repeated searches
+    downloaded = False
 
     for _ in range(MAX_TURNS):
         resp = client.chat.completions.create(
@@ -109,6 +114,8 @@ def run(user_request: str) -> None:
 
         if not msg.tool_calls:  # no more tool calls: final answer
             print(msg.content)
+            if not downloaded:
+                print("[!] Nothing was downloaded for this song.")
             return
 
         for call in msg.tool_calls:
@@ -121,6 +128,8 @@ def run(user_request: str) -> None:
                         raise ValueError("Query already used. Change it or report failure.")
                     seen_queries.add(query)
                 result = FUNCTIONS[call.function.name](**args)
+                if call.function.name == "download_audio":
+                    downloaded = True
             except Exception as exc:  # let the model see the error and retry
                 result = {"error": str(exc)}
             messages.append(
