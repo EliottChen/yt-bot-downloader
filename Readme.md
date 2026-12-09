@@ -20,11 +20,19 @@ Install these tools for your system. The Python packages (`openai`, `yt-dlp`) ar
 
 ## Usage
 
-### Launch via bash/zhs
+### Launch via bash scripts
+Feel free to use songs.txt as parameter or something else, or let it empty to input your songs list directly to the command line
+
+#### MacOS
 ```bash
 # Run chmode once if you got a permission denied log
 chmod +x run.sh 
 ./run.sh songs.txt
+```
+
+#### Windows
+```bash
+.\run.ps1 songs.txt
 ```
 
 ### Launch manually
